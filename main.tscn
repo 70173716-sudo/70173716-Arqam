@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://d3miaq0j6sarn"]
+
+[ext_resource type="Script" uid="uid://dgvx4yerav4qi" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://dsw5u0xdk06su" path="res://player.tscn" id="1_ig7tw"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_5vw27"]
+
+[sub_resource type="Sky" id="Sky_0xm2m"]
+sky_material = SubResource("ProceduralSkyMaterial_5vw27")
+
+[sub_resource type="Environment" id="Environment_7dm0k"]
+background_mode = 2
+sky = SubResource("Sky_0xm2m")
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1bvp3"]
+albedo_color = Color(0.14901961, 0.15686275, 0.17254902, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7dm0k"]
+material = SubResource("StandardMaterial3D_1bvp3")
+size = Vector3(12, 0.2, 200)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lquwl"]
+size = Vector3(12, 0.2, 200)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ig7tw"]
+size = Vector3(0.25, 0.02, 200)
+
+[node name="Node3D" type="Node3D" unique_id=712116733]
+script = ExtResource("1_0xm2m")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1287114801]
+environment = SubResource("Environment_7dm0k")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=297046519]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Highway" type="StaticBody3D" parent="." unique_id=1486110913]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Highway" unique_id=1123481672]
+mesh = SubResource("BoxMesh_7dm0k")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Highway" unique_id=1092701355]
+shape = SubResource("BoxShape3D_lquwl")
+
+[node name="LeftLine" type="MeshInstance3D" parent="Highway" unique_id=1698764333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0.11, 0)
+mesh = SubResource("BoxMesh_ig7tw")
+
+[node name="RightLine" type="MeshInstance3D" parent="Highway" unique_id=720465852]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0.11, 0)
+mesh = SubResource("BoxMesh_ig7tw")
+
+[node name="Player" parent="." unique_id=2118844376 instance=ExtResource("1_ig7tw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 90)

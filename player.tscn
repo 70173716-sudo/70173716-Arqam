@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://dsw5u0xdk06su"]
+
+[ext_resource type="Script" uid="uid://b332owi88ewjm" path="res://player.gd" id="1_4flbx"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_onrkg"]
+albedo_color = Color(0.8392157, 0.15686275, 0.15686275, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sh265"]
+material = SubResource("StandardMaterial3D_onrkg")
+size = Vector3(1.8, 0.6, 3.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sweqy"]
+albedo_color = Color(0.06666667, 0.09411765, 0.15294118, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_i3pqv"]
+material = SubResource("StandardMaterial3D_sweqy")
+size = Vector3(1.4, 1.5, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2hs0m"]
+size = Vector3(1.8, 1.1, 3.8)
+
+[node name="Player" type="CharacterBody3D" unique_id=2118844376]
+script = ExtResource("1_4flbx")
+
+[node name="Chassis" type="MeshInstance3D" parent="." unique_id=54721516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("BoxMesh_sh265")
+
+[node name="Cabin" type="MeshInstance3D" parent="." unique_id=1955881466]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.2)
+mesh = SubResource("BoxMesh_i3pqv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=76689953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("BoxShape3D_2hs0m")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1297406881]
+transform = Transform3D(1, 0, 0, 0, 0.95105654, 0.309017, 0, -0.309017, 0.95105654, 0, 3.5, 6.5)
